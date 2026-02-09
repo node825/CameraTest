@@ -412,7 +412,13 @@ Separate markdown files for each API domain:
 | **Phase 7**: Testing Infrastructure | ⏳ PENDING | - |
 
 ### Implementation Guidelines
-**⚠️ IMPORTANT**: Perform a Git commit at the end of each phase to track progress and ensure version control.
+
+**⚠️ IMPORTANT**:
+1. **Git Commit**: Perform a Git commit at the end of each phase to track progress and ensure version control.
+2. **Runtime Testing**: Test the application after completing major phases to catch issues early:
+   - **After Phase 3 (Backend)**: Run server (`npm run dev:server`), verify no TypeScript errors, check API responds
+   - **After Phase 4 (Frontend)**: Run client (`npm run dev:client`), verify no build errors, check UI loads
+   - **After Phase 5 (DevOps)**: Run full stack with Docker (`docker-compose up`), verify integration works
 
 ### Latest Update
 **Phase 2 - Shared Types** ✅ COMPLETED (2026-02-09)
