@@ -1,0 +1,73 @@
+{
+  "root": true,
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module",
+    "project": ["./server/tsconfig.json", "./client/tsconfig.json", "./shared/tsconfig.json"]
+  },
+  "plugins": ["@typescript-eslint", "ascii"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "rules": {
+    "ascii/valid-name": [
+      "error",
+      {
+        "message": "Use only English (ASCII) characters in identifiers. Hebrew or non-English names are not allowed."
+      }
+    ],
+    "@typescript-eslint/naming-convention": [
+      "error",
+      {
+        "selector": "default",
+        "format": ["camelCase"],
+        "filter": {
+          "regex": "[^\\x00-\\x7F]",
+          "match": false
+        }
+      },
+      {
+        "selector": "variable",
+        "format": ["camelCase", "UPPER_CASE"],
+        "filter": {
+          "regex": "[^\\x00-\\x7F]",
+          "match": false
+        }
+      },
+      {
+        "selector": "typeLike",
+        "format": ["PascalCase"],
+        "filter": {
+          "regex": "[^\\x00-\\x7F]",
+          "match": false
+        }
+      },
+      {
+        "selector": "interface",
+        "format": ["PascalCase"],
+        "custom": {
+          "regex": "^I[A-Z]",
+          "match": true
+        },
+        "filter": {
+          "regex": "[^\\x00-\\x7F]",
+          "match": false
+        }
+      }
+    ],
+    "@typescript-eslint/explicit-function-return-type": "off",
+    "@typescript-eslint/no-explicit-any": "warn",
+    "@typescript-eslint/no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_"
+      }
+    ]
+  },
+  "env": {
+    "node": true,
+    "es2022": true
+  }
+}

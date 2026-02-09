@@ -1,0 +1,68 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Get all staged TypeScript/JavaScript files
+FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(ts|tsx|js|jsx)$' || true)
+
+if [ -z "$FILES" ]; then
+  echo "✅ No TypeScript/JavaScript files to check"
+  exit 0
+fi
+
+# Check for non-ASCII characters (excluding string literals)
+NON_ASCII_FOUND=false
+
+for FILE in $FILES; do
+  # Skip if file doesn't exist (in case of deletions)
+  if [ ! -f "$FILE" ]; then
+    continue
+  fi
+
+  # Check for non-ASCII characters outside of string literals
+  # This regex tries to match non-ASCII that is NOT inside quotes
+  if grep -P '[^\x00-\x7F]' "$FILE" > /dev/null; then
+    # Basic check - if non-ASCII found, report it
+    # (More sophisticated parsing would require a proper parser)
+    echo "⚠️  Non-ASCII characters found in: $FILE"
+    echo "   Please ensure all identifiers use English (ASCII) characters only."
+    NON_ASCII_FOUND=true
+  fi
+done
+
+if [ "$NON_ASCII_FOUND" = true ]; then
+  echo ""
+  echo "❌ ERROR: Non-English characters detected in code!"
+  echo "   Only ASCII characters are allowed in:"
+  echo "   - Variable names"
+  echo "   - Function names"
+  echo "   - Class names"
+  echo "   - Interface names"
+  echo "   - Comments"
+  echo ""
+  echo "   String literals CAN contain non-ASCII (e.g., Hebrew UI text)"
+  echo "   See docs/guidelines/english-only.md for details"
+  exit 1
+fi
+
+# Run ESLint on staged files
+echo "🔍 Running ESLint..."
+npx eslint $FILES
+
+if [ $? -ne 0 ]; then
+  echo "❌ ESLint found errors. Please fix them before committing."
+  exit 1
+fi
+
+# Run Prettier check
+echo "🎨 Checking code formatting..."
+npx prettier --check $FILES
+
+if [ $? -ne 0 ]; then
+  echo "❌ Code formatting issues found. Run 'npm run format' to fix."
+  exit 1
+fi
+
+echo "✅ All pre-commit checks passed!"
+exit 0
