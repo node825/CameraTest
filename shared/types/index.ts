@@ -545,6 +545,39 @@ export interface ImageAddedEvent extends BaseWebSocketEvent {
 }
 
 /**
+ * Event emitted when a user connects.
+ */
+export interface UserConnectionEvent extends BaseWebSocketEvent {
+  type: 'user:connected' | 'user:disconnected';
+
+  /** ID of the user */
+  userId: string;
+
+  /** Username */
+  username: string;
+}
+
+/**
+ * Event emitted when statistics are updated.
+ */
+export interface StatsUpdatedEvent extends BaseWebSocketEvent {
+  type: 'stats:updated';
+}
+
+/**
+ * Event emitted when an image is processed (general form).
+ */
+export interface ImageProcessedEvent extends BaseWebSocketEvent {
+  type: 'image:processed';
+
+  /** The processed image */
+  image: FaceImage;
+
+  /** Updated queue status */
+  queueStatus: QueueStatus;
+}
+
+/**
  * Union type of all possible WebSocket events.
  */
 export type WebSocketEvent =
@@ -552,10 +585,80 @@ export type WebSocketEvent =
   | ImageMatchedEvent
   | ImageNotMatchedEvent
   | ImageSkippedEvent
+  | ImageProcessedEvent
   | QueueUpdatedEvent
   | UserActivityEvent
+  | UserConnectionEvent
   | ImageTimeoutEvent
-  | ImageAddedEvent;
+  | ImageAddedEvent
+  | StatsUpdatedEvent;
+
+// ============================================================================
+// SOCKET.IO EVENT TYPES
+// ============================================================================
+
+/**
+ * Client to server events.
+ */
+/* eslint-disable @typescript-eslint/naming-convention */
+export interface ClientToServerEvents {
+  /** Join a room */
+  'join-room': (roomName: string) => void;
+
+  /** Leave a room */
+  'leave-room': (roomName: string) => void;
+}
+
+/**
+ * Server to client events.
+ */
+export interface ServerToClientEvents {
+  /** Image assigned to user */
+  'image:assigned': (event: ImageAssignedEvent) => void;
+
+  /** Image processed (matched, not matched, or skipped) */
+  'image:processed': (
+    event: ImageMatchedEvent | ImageNotMatchedEvent | ImageSkippedEvent
+  ) => void;
+
+  /** Queue status updated */
+  'queue:updated': (event: QueueUpdatedEvent) => void;
+
+  /** User activity changed */
+  'user:activity': (event: UserActivityEvent) => void;
+
+  /** Image timeout */
+  'image:timeout': (event: ImageTimeoutEvent) => void;
+
+  /** Image added to system */
+  'image:added': (event: ImageAddedEvent) => void;
+
+  /** User connected */
+  'user:connected': (event: UserConnectionEvent) => void;
+
+  /** User disconnected */
+  'user:disconnected': (event: UserConnectionEvent) => void;
+
+  /** Statistics updated */
+  'stats:updated': (event: StatsUpdatedEvent) => void;
+}
+/* eslint-enable @typescript-eslint/naming-convention */
+
+/**
+ * Inter-server events (for Socket.io clustering).
+ */
+export interface InterServerEvents {
+  ping: () => void;
+}
+
+/**
+ * Socket data attached to each connection.
+ */
+export interface SocketData {
+  userId: string;
+  username: string;
+  role: 'user' | 'admin';
+}
 
 // ============================================================================
 // UTILITY TYPES

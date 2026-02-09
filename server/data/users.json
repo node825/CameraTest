@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "username": "david",
+      "displayName": "David Cohen",
+      "password": "1234",
+      "role": "user",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "lastLoginAt": null
+    },
+    {
+      "id": "user-2",
+      "username": "sarah",
+      "displayName": "Sarah Levi",
+      "password": "1234",
+      "role": "user",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "lastLoginAt": null
+    },
+    {
+      "id": "user-3",
+      "username": "admin",
+      "displayName": "System Administrator",
+      "password": "admin",
+      "role": "admin",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "lastLoginAt": null
+    }
+  ]
+}
