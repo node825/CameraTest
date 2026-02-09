@@ -130,13 +130,50 @@ See [English-Only Guidelines](docs/guidelines/english-only.md) for details.
 
 ## Docker Deployment
 
+### Quick Start with Docker
+
 ```bash
-# Build and start containers
+# Copy environment variables
+cp .env.example .env
+
+# Build and start all services
 docker-compose up --build
 
-# Stop containers
-docker-compose down
+# Access the application
+# Frontend: http://localhost
+# Backend API: http://localhost:3000/api
 ```
+
+### Docker Commands
+
+```bash
+# Start services in detached mode
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop services
+docker-compose down
+
+# Stop and remove volumes
+docker-compose down -v
+
+# Rebuild specific service
+docker-compose build server
+docker-compose build client
+
+# Run commands in containers
+docker-compose exec server npm run reset
+docker-compose exec server npm run seed
+```
+
+### Docker Services
+
+- **server**: Backend Node.js application (port 3000)
+- **client**: Frontend React application served by nginx (port 80)
+
+Both services include health checks and automatic restart policies.
 
 ## Testing
 
