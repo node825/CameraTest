@@ -1,87 +1,202 @@
 # Face Recognition QA Test System
 
-מערכת אינטרנט לניהול תור של תמונות לזיהוי פנים.
-משתמשים מקבלים תמונות מהתור, מזהים אם יש התאמה, והתמונה עוברת למצב סיום.
-אם משתמש לא מסיים בזמן (60 שניות), התמונה חוזרת לתור אוטומטית.
-המערכת תומכת בכמה משתמשים במקביל עם עדכונים בזמן-אמת.
-כל פעולה נרשמת ומוצגת בסטטיסטיקות.
-המערכת כוללת שרת (Node.js + Express + Socket.io) וממשק משתמש (React + TypeScript).
-הנתונים נשמרים בקבצי JSON, ללא מסד נתונים חיצוני.
-המערכת בנויה בארכיטקטורה של monorepo עם npm workspaces.
-כל הקוד כתוב באנגלית עם אכיפה אוטומטית דרך ESLint ו-Git hooks.
-הפרויקט כולל תיעוד מקיף ותשתית לבדיקות (ללא בדיקות מוכנות מראש).
+A full-stack web application designed as a testing ground for Senior QA Team Lead assessment. The system simulates a queue-based image processing workflow where multiple users concurrently identify people in images.
 
-## איך מריצים את הפרויקט
+## Overview
 
-1. התקן את כל התלויות
+This system demonstrates real-time collaboration with:
+- **Queue-based workflow**: Images are processed one at a time per user
+- **Timeout management**: Automatic return to queue if not processed within 60 seconds
+- **Real-time updates**: WebSocket notifications for all state changes
+- **Multi-user support**: Concurrent processing by multiple users
+- **Statistics tracking**: Real-time performance metrics
+
+## Technology Stack
+
+### Backend
+- Node.js 18+ with TypeScript (strict mode)
+- Express.js + Socket.io for real-time communication
+- Winston/Pino for logging, Zod for validation
+- Swagger/OpenAPI for API documentation
+
+### Frontend
+- React 18+ with TypeScript
+- Vite build tool
+- Zustand state management
+- Axios for HTTP, socket.io-client for WebSocket
+
+### DevOps
+- npm workspaces (monorepo)
+- Docker & Docker Compose
+
+## Quick Start
+
+### Prerequisites
+- Node.js 18+
+- npm 9+
+- Docker & Docker Compose (optional)
+
+### Installation
 
 ```bash
+# Install all dependencies
 npm run install:all
-```
 
-2. הפעל את השרת והקליינט ביחד
-
-```bash
+# Start development servers
 npm run dev
 ```
 
-3. פתח דפדפן בכתובות הבאות
+### Access Points
 
-Frontend (ממשק משתמש): http://localhost:5173
-Backend API: http://localhost:3000/api
-WebSocket: ws://localhost:3000
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3000/api
+- **API Documentation**: http://localhost:3000/api/docs
+- **WebSocket**: ws://localhost:3000
 
-4. התחבר עם אחד ממשתמשי הבדיקה
+### Test Users
 
-Username: david, Password: 1234 (משתמש רגיל)
-Username: sarah, Password: 1234 (משתמש רגיל)
-Username: admin, Password: admin (מנהל מערכת)
+| Username | Password | Role |
+|----------|----------|------|
+| david    | 1234     | User |
+| sarah    | 1234     | User |
+| admin    | admin    | Admin |
 
-## מבנה הפרויקט
+## Project Structure
 
 ```
 TestImages/
-├── server/      # Backend (Node.js + Express + Socket.io)
-├── client/      # Frontend (React + TypeScript + Vite)
-├── shared/      # טייפים משותפים
-└── docs/        # תיעוד מפורט
+├── server/          # Backend application
+├── client/          # Frontend React application
+├── shared/          # Shared TypeScript types
+├── docs/            # Comprehensive documentation
+└── docker-compose.yml
 ```
 
-## פקודות נוספות
+## Documentation
+
+- [Architecture Overview](ARCHITECTURE.md)
+- [API Documentation](docs/api/README.md)
+- [Development Guide](docs/development/setup.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Code Style Guide](CODE_STYLE.md)
+
+## Development Scripts
 
 ```bash
-npm run dev:server       # הרץ רק את השרת
-npm run dev:client       # הרץ רק את הקליינט
-npm run build            # בנה את כל הפרויקט
-npm run lint             # בדוק איכות קוד
-npm run format           # פורמט קוד
-npm run reset            # אפס נתונים למצב התחלתי
+# Development
+npm run dev              # Start both server and client
+npm run dev:server       # Start server only
+npm run dev:client       # Start client only
+
+# Build
+npm run build            # Build all workspaces
+npm run build:server     # Build server only
+npm run build:client     # Build client only
+
+# Code Quality
+npm run lint             # Run ESLint
+npm run format           # Format code with Prettier
+npm run format:check     # Check code formatting
+
+# Utilities
+npm run reset            # Reset data to initial state
+npm run simulate:camera  # Simulate camera adding images
 ```
 
-## הרצה עם Docker
+## Key Features
+
+### 1. Queue Management
+- FIFO processing with automatic assignment
+- Timeout-based return to queue
+- Prevent duplicate assignments
+
+### 2. Real-time Communication
+- WebSocket updates for all state changes
+- Live queue status
+- User activity tracking
+
+### 3. Statistics & Monitoring
+- Per-user performance metrics
+- System-wide statistics
+- Processing time tracking
+
+### 4. English-Only Code Policy
+This project enforces English-only code through:
+- ESLint rules (eslint-plugin-ascii)
+- Pre-commit hooks
+- IDE configuration
+
+See [English-Only Guidelines](docs/guidelines/english-only.md) for details.
+
+## Docker Deployment
+
+### Quick Start with Docker
 
 ```bash
-docker-compose up --build     # הרץ עם Docker
+# Copy environment variables
+cp .env.example .env
+
+# Build and start all services
+docker-compose up --build
+
+# Access the application
+# Frontend: http://localhost
+# Backend API: http://localhost:3000/api
 ```
 
-Frontend יהיה זמין ב: http://localhost
-Backend API יהיה זמין ב: http://localhost:3000/api
+### Docker Commands
 
-## תיעוד נוסף
+```bash
+# Start services in detached mode
+docker-compose up -d
 
-ARCHITECTURE.md - ארכיטקטורה כללית
-docs/api/ - תיעוד API מפורט
-docs/development/ - מדריכי פיתוח
-docs/guidelines/ - הנחיות קוד
+# View logs
+docker-compose logs -f
 
-## בדיקות
+# Stop services
+docker-compose down
 
-הפרויקט כולל תשתית לבדיקות אבל ללא בדיקות מוכנות.
-כתיבת הבדיקות היא חלק ממשימת ה-QA.
+# Stop and remove volumes
+docker-compose down -v
 
-Backend: Jest + Supertest
-Frontend: Vitest + React Testing Library + Playwright
+# Rebuild specific service
+docker-compose build server
+docker-compose build client
+
+# Run commands in containers
+docker-compose exec server npm run reset
+docker-compose exec server npm run seed
+```
+
+### Docker Services
+
+- **server**: Backend Node.js application (port 3000)
+- **client**: Frontend React application served by nginx (port 80)
+
+Both services include health checks and automatic restart policies.
+
+## Testing
+
+This project provides testing infrastructure but **no pre-written tests**. Writing comprehensive tests is part of the QA assessment.
+
+Testing frameworks included:
+- **Backend**: Jest + Supertest
+- **Frontend**: Vitest + React Testing Library + Playwright
+
+See [Testing Guide](docs/development/testing.md) for details.
+
+## Contributing
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on:
+- Code style and naming conventions
+- Commit message format
+- Pull request process
+- English-only code policy
+
+## License
+
+MIT
 
 ---
 
-שים לב: המערכת משתמשת בקבצי JSON במקום מסד נתונים, לצורכי הדגמה ובדיקות.
+**Note**: This system is designed for QA assessment purposes. It uses JSON file storage instead of a database and simplified authentication for ease of testing.
