@@ -1,0 +1,20 @@
+{
+  "name": "@face-recognition-qa/shared",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types and interfaces for Face Recognition QA System",
+  "main": "types/index.ts",
+  "types": "types/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "typescript",
+    "types",
+    "shared"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

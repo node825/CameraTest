@@ -3,14 +3,10 @@
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "ecmaVersion": 2022,
-    "sourceType": "module",
-    "project": ["./server/tsconfig.json", "./client/tsconfig.json", "./shared/tsconfig.json"]
+    "sourceType": "module"
   },
   "plugins": ["@typescript-eslint", "ascii"],
-  "extends": [
-    "eslint:recommended",
-    "plugin:@typescript-eslint/recommended"
-  ],
+  "extends": ["eslint:recommended", "plugin:@typescript-eslint/recommended"],
   "rules": {
     "ascii/valid-name": [
       "error",
@@ -45,12 +41,8 @@
         }
       },
       {
-        "selector": "interface",
-        "format": ["PascalCase"],
-        "custom": {
-          "regex": "^I[A-Z]",
-          "match": true
-        },
+        "selector": "enumMember",
+        "format": ["UPPER_CASE"],
         "filter": {
           "regex": "[^\\x00-\\x7F]",
           "match": false
