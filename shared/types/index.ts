@@ -327,6 +327,25 @@ export interface ImageActionRequest {
 }
 
 /**
+ * Request body for submitting image processing result.
+ */
+export interface SubmitResultRequest {
+  /** The processing result */
+  result: 'matched' | 'not_matched';
+}
+
+/**
+ * Request body for creating a new image.
+ */
+export interface CreateImageRequest {
+  /** Original filename of the image */
+  fileName: string;
+
+  /** URL or path to the image file */
+  imageUrl: string;
+}
+
+/**
  * Response data after processing an image.
  */
 export interface ImageActionResponse {
